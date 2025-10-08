@@ -1,0 +1,118 @@
+{% load static %}
+{% load crispy_forms_tags %}
+{% load crispy_forms_filters %}
+{% load i18n %}
+{% load account %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JREC | UZ - Signup</title>
+
+  <!-- Google Font -->
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="{% static 'plugins/fontawesome-free/css/all.min.css' %}">
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="{% static 'plugins/bootstrap/css/bootstrap.min.css' %}">
+  <!-- AdminLTE -->
+  <link rel="stylesheet" href="{% static 'dist/css/adminlte.min.css' %}">
+
+  <style>
+      body {
+          background: #f4f6f9;
+          display: flex;
+          flex-direction: column;
+          min-height: 100vh;
+      }
+      .signup-container {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: center;
+          padding: 30px 0;
+      }
+      .portal-heading {
+          font-size: 1.8rem;
+          font-weight: bold;
+          margin-bottom: 20px;
+          text-align: center;
+          color: #343a40;
+      }
+      .card {
+          border-radius: 12px;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      footer {
+          background: #343a40;
+          color: #fff;
+          text-align: center;
+          padding: 10px;
+          margin-top: auto;
+      }
+      footer a {
+          color: #17a2b8;
+      }
+  </style>
+</head>
+<body>
+
+<div class="signup-container">
+  
+  <!-- Portal Heading -->
+  <div class="portal-heading">
+    <i class="fas fa-university"></i> Joint Ethics Research Portal
+  </div>
+
+  <!-- Signup Card -->
+  <div class="col-md-6">
+    <div class="card card-primary">
+      <div class="card-header text-center">
+        <h3 class="card-title"><i class="fas fa-user-plus"></i> Sign Up</h3>
+      </div>
+      <form class="signup" id="signup_form" method="post"
+            action="{% url 'account_signup' %}">
+        <div class="card-body">
+          {% csrf_token %}
+          {% for field in form %}
+            {{ field|as_crispy_field }}
+          {% endfor %}
+          {% if redirect_field_value %}
+            <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}"/>
+          {% endif %}
+        </div>
+        <div class="card-footer d-flex justify-content-between align-items-center">
+          <button class="btn btn-primary" type="submit">{% trans "Sign Up" %} &raquo;</button>
+          <p class="mb-0">
+            {% blocktrans %}Already have an account? <a href="{{ login_url }}">Sign in</a>{% endblocktrans %}
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Footer -->
+<footer class="main-footer">
+  <strong>&copy; <span id="currentYear"></span> <a href="https://adminlte.io">HITRAC</a>.</strong>
+  All rights reserved.
+  <div class="float-right d-none d-sm-inline-block">
+    <b>Version</b> 1.2.0
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="{% static 'plugins/jquery/jquery.min.js' %}"></script>
+<script src="{% static 'plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'dist/js/adminlte.min.js' %}"></script>
+
+<script>
+  // Function to set current year dynamically
+  document.getElementById("currentYear").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

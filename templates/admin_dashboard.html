@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+{% load app_filters %}
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JREC | UZ</title>
+
+    <!-- Google Font -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{% static 'plugins/fontawesome-free/css/all.min.css' %}">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="{% static 'dist/css/adminlte.min.css' %}">
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+    <!-- Preloader -->
+    <div class="preloader flex-column justify-content-center align-items-center">
+        <img class="animation__shake" src="{% static 'dist/img/AdminLTELogo.png' %}" alt="AdminLTELogo" height="60" width="60">
+    </div>
+
+    <!-- Navbar -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+            </li>
+            <li class="nav-item d-none d-sm-inline-block">
+                <a href="#" class="nav-link">Home</a>
+            </li>
+        </ul>
+
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item dropdown">
+                <a class="nav-link" data-toggle="dropdown" href="#">{{ user }}</a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link" data-toggle="dropdown" href="#">Account</a>
+                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+                    <a href="{% url 'account_logout' %}" class="dropdown-item dropdown-footer">
+                        <i class="fas fa-arrow-circle-right"></i> Logout
+                    </a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+        <a href="#" class="brand-link">
+            <img src="{% static 'dist/img/jrec.jpg' %}" alt="Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
+            <span class="brand-text font-weight-light">JREC</span>
+        </a>
+
+        <div class="sidebar">
+            <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                <div class="info">
+                    <label>{{ user }}</label>
+                </div>
+            </div>
+
+            <nav class="mt-2">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active">
+                            <i class="nav-icon fas fa-tachometer-alt"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Content Wrapper -->
+    <div class="content-wrapper">
+        <div class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6"><h1 class="m-0">Administration Dashboard</h1></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+
+                <!-- Stats Boxes -->
+                <div class="row">
+                    <!-- Total -->
+                    <div class="col-lg-3 col-6">
+                        <div class="small-box bg-primary">
+                            <div class="inner">
+                                <h3>{{ applications|length }}</h3>
+                                <p>Total Applications</p>
+                            </div>
+                            <div class="icon"><i class="fas fa-database"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Pending -->
+                    <div class="col-lg-3 col-6">
+                        <div class="small-box bg-warning">
+                            <div class="inner">
+                                <h3>{{ applications|count_status:"Pending" }}</h3>
+                                <p>Pending</p>
+                            </div>
+                            <div class="icon"><i class="fas fa-hourglass-half"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Approved -->
+                    <div class="col-lg-3 col-6">
+                        <div class="small-box bg-success">
+                            <div class="inner">
+                                <h3>{{ applications|count_status:"Approved" }}</h3>
+                                <p>Approved</p>
+                            </div>
+                            <div class="icon"><i class="fas fa-check-circle"></i></div>
+                        </div>
+                    </div>
+
+                    <!-- Rejected -->
+                    <div class="col-lg-3 col-6">
+                        <div class="small-box bg-danger">
+                            <div class="inner">
+                                <h3>{{ applications|count_status:"Rejected" }}</h3>
+                                <p>Rejected</p>
+                            </div>
+                            <div class="icon"><i class="fas fa-times-circle"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applications Table -->
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card shadow-sm rounded">
+                            <div class="card-header bg-gradient-primary text-white">
+                                <h3 class="card-title"><i class="fas fa-list"></i> Applications</h3>
+                            </div>
+                            <div class="card-body table-responsive p-0">
+                                <table class="table table-hover table-striped align-middle text-sm">
+                                    <thead class="thead-light">
+                                        <tr>
+                                            <th>Reference Number</th>
+                                            <th>Research Title</th>
+                                            <th>Date Received</th>
+                                            <th>View</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for app in applications %}
+                                            <tr>
+                                                <td><span class="text-primary font-weight-bold">{{ app.get_reference_number }}</span></td>
+                                                <td>{{ app.get_title }}</td>
+                                                <td><span class="badge bg-light text-dark">{{ app.daterecieved|date:"M d, Y" }}</span></td>
+                                                <td>
+                                                    <a href="{% url 'admin_proposalupdate' app.pk %}" class="btn btn-sm btn-outline-primary">
+                                                        <i class="fas fa-eye"></i> View
+                                                    </a>
+                                                </td>
+                                                <td>
+                                                    {% if app.appstatus == "Pending" %}
+                                                        <span class="badge bg-warning text-dark">{{ app.appstatus }}</span>
+                                                    {% elif app.appstatus == "Approved" %}
+                                                        <span class="badge bg-success">{{ app.appstatus }}</span>
+                                                    {% elif app.appstatus == "Rejected" %}
+                                                        <span class="badge bg-danger">{{ app.appstatus }}</span>
+                                                    {% elif app.appstatus == "In Review" %}
+                                                        <span class="badge bg-info">{{ app.appstatus }}</span>
+                                                    {% elif app.appstatus == "Feedback" %}
+                                                        <span class="badge bg-secondary">{{ app.appstatus }}</span>
+                                                    {% else %}
+                                                        <span class="badge bg-light text-dark">{{ app.appstatus }}</span>
+                                                    {% endif %}
+                                                </td>
+                                            </tr>
+                                        {% empty %}
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted py-3">
+                                                    <i class="fas fa-info-circle"></i> No applications found.
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <strong>&copy; {% now "Y" %} <a href="#">HITRAC</a>.</strong> All rights reserved.
+        <div class="float-right d-none d-sm-inline-block"><b>Version</b> 1.2.0</div>
+    </footer>
+</div>
+
+<!-- Scripts -->
+<script src="{% static 'plugins/jquery/jquery.min.js' %}"></script>
+<script src="{% static 'plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'dist/js/adminlte.js' %}"></script>
+</body>
+</html>

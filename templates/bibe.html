@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Biomedical Informatics & Biomedical Engineering Department</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #e7f0fd; /* soft blue background */
+            padding-top: 120px; /* space for header */
+            padding-bottom: 60px;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .page-header h1 {
+            font-weight: 700;
+            color: #0d6efd; /* Bootstrap primary blue */
+            font-size: 2.5rem;
+        }
+        .navbar-custom {
+            background-color: #0a58ca; /* dark blue */
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .navbar-custom a {
+            color: #ffffff;
+            font-weight: 500;
+            margin-right: 20px;
+            text-decoration: none;
+        }
+        .navbar-custom a:hover {
+            color: #ffc107; /* accent color on hover */
+            text-decoration: none;
+        }
+        hr {
+            border-top: 2px solid #0a58ca;
+        }
+        .container {
+            max-width: 900px;
+        }
+        footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: #0a58ca;
+            color: #ffffff;
+            text-align: center;
+            padding: 12px 0;
+            font-size: 0.9rem;
+        }
+        /* Modern button styling for links if used as buttons */
+        .btn-custom {
+            background-color: #0d6efd;
+            color: white;
+            font-weight: 500;
+            border-radius: 6px;
+            padding: 10px 20px;
+            transition: background-color 0.3s ease;
+        }
+        .btn-custom:hover {
+            background-color: #0b5ed7;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Page Header -->
+<div class="page-header">
+    <h1>Biomedical Informatics & Biomedical Engineering Department</h1>
+    <!-- Optional logos can be added here later -->
+</div>
+
+<!-- Navbar -->
+<nav class="navbar-custom d-flex justify-content-start">
+    
+</nav>
+
+<!-- Divider -->
+<hr>
+
+<!-- Main Content -->
+<div class="container-fluid px-4">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<!-- Sticky Footer -->
+<footer>
+    &copy; {{ now|date:"Y" }} JREC System
+</footer>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

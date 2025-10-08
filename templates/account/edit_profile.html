@@ -1,0 +1,68 @@
+{% extends 'account/base.html' %}
+{% load crispy_forms_tags %}
+{% load static %}
+{% block content %}
+<div style="margin-top: 5%" class="container">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form | crispy }}
+        <button style="width: 25%; font-size: 20px" class="btn btn-success" type="submit">Submit</button>
+    </form> 
+    <!-- <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrfmiddlewaretoken" value="ucKBJvAB1I3CFaMtZVQFzweHgRGYi48yC1mWYo1vUvbYbgJRsHGIXr3MnucBMtDh">
+        
+
+<div class="input_div" id="div_id_InvestigatorName" class="control-group"> <label for="id_InvestigatorName" class="control-label ">
+                First Name of Principal Investigator
+            </label> 
+            <div class="controls"> <input type="text" name="InvestigatorName" maxlength="255" class="textinput textInput" id="id_InvestigatorName"> </div> </div> 
+<div class="input_div" id="div_id_InvestigatorSurname" class="control-group"> <label for="id_InvestigatorSurname" class="control-label ">
+                Last Name of Principal Investigator
+            </label> <div class="controls"> <input type="text" name="InvestigatorSurname" maxlength="255" class="textinput textInput" id="id_InvestigatorSurname"> </div> </div> 
+<div class="input_div" id="div_id_Title" class="control-group"> <label for="id_Title" class="control-label ">
+                Title
+            </label> <div class="controls"> <select name="Title" class="select" id="id_Title"> <option value="" selected="">---------</option> <option value="doc">doc</option> <option value="sir">sir</option> <option value="mr">mr</option>
+
+            </select> </div> </div> 
+<div class="input_div" id="div_id_country" class="control-group"> <label for="id_country" class="control-label requiredField">
+                Country</label> <div class="controls"> <select name="country" class="select" required="" id="id_country"> <option value="" selected="">---------</option> <option value="1">Algeria</option> <option value="2">Angola</option> <option value="3">Benin</option> <option value="4">Botswana</option> <option value="5">British Indian Ocean Territory</option> <option value="6">Burkina Faso</option> <option value="7">Burundi</option> <option value="8">Cameroon</option> <option value="9">Cabo Verde</option> <option value="10">Central African Republic</option> <option value="11">Chad</option> <option value="12">Comoros</option> <option value="13">Congo</option> <option value="14">Congo (Democratic Republic of the)</option> <option value="15">Djibouti</option> <option value="16">Egypt</option> <option value="17">Equatorial Guinea</option> <option value="18">Eritrea</option> <option value="19">Ethiopia</option> <option value="20">French Southern Territories</option> <option value="21">Gabon</option> <option value="22">Gambia</option> <option value="23">Ghana</option> <option value="24">Guinea</option> <option value="25">Guinea-Bissau</option> <option value="26">Côte d'Ivoire</option> <option value="27">Kenya</option> <option value="28">Lesotho</option> <option value="29">Liberia</option> <option value="30">Libya</option> <option value="31">Madagascar</option> <option value="32">Malawi</option> <option value="33">Mali</option> <option value="34">Mauritania</option> <option value="35">Mauritius</option> <option value="36">Mayotte</option> <option value="37">Morocco</option> <option value="38">Mozambique</option> <option value="39">Namibia</option> <option value="40">Niger</option> <option value="41">Nigeria</option> <option value="42">Réunion</option> <option value="43">Rwanda</option> <option value="44">Saint Helena, Ascension and Tristan da Cunha</option> <option value="45">Sao Tome and Principe</option> <option value="46">Senegal</option> <option value="47">Seychelles</option> <option value="48">Sierra Leone</option> <option value="49">Somalia</option> <option value="50">South Africa</option> <option value="51">South Sudan</option> <option value="52">Sudan</option> <option value="53">Swaziland</option> <option value="54">Tanzania, United Republic of</option> <option value="55">Togo</option> <option value="56">Tunisia</option> <option value="57">Uganda</option> <option value="58">Western Sahara</option> <option value="59">Zambia</option> <option value="60">Zimbabwe</option>
+
+                </select> </div> </div>
+ <div class="input_div" id="div_id_Institution" class="control-group"> <label for="id_Institution" class="control-label ">
+                Institution
+            </label> <div class="controls"> <select name="Institution" class="select" id="id_Institution"> <option value="" selected="">---------</option> <option value="1">Africa University</option> <option value="2">Bindura University of Science Education</option> <option value="3">Chinhoyi University of Technology</option> <option value="4">Catholic University in Zimbabwe</option> <option value="5">Great Zimbabwe University</option> <option value="6">Harare Institute of Technology</option> <option value="7">Lupane State University</option> <option value="8">Midlands State University</option> <option value="9">National University of Science and Technology Bulawayo</option> <option value="10">Reformed Church University</option> <option value="11">Solusi University</option> <option value="12">University of Zimbabwe</option> <option value="13">Women's University in Africa</option> <option value="14">Zimbabwe Ezekiel Guti University</option> <option value="15">Zimbabwe Open University</option> <option value="16">Cape Peninsula University of Technology</option> <option value="17">Central University of Technology, Free State</option> <option value="18">Durban University of Technology</option> <option value="19">Nelson Mandela University</option> <option value="20">Rhodes University</option> <option value="21">University of Stellenbosch</option> <option value="22">Tshwane University of Technology</option> <option value="23">University of Cape Town</option> <option value="24">University of Fort Hare</option> <option value="25">University of Johannesburg</option> <option value="26">University of KwaZulu-Natal</option> <option value="27">University of Limpopo</option> <option value="28">University of South Africa</option> <option value="29">University of Venda</option> <option value="30">North-West University</option> <option value="31">University of the Free State</option> <option value="32">University of Pretoria</option> <option value="33">University of the Western Cape</option> <option value="34">University of Zululand</option> <option value="35">Vaal University of Technology</option> <option value="36">University of Witwatersrand</option> <option value="37">Walter Sisulu University for Technology and Science</option> <option value="38">Monash Univerisity South Africa</option> <option value="39">Univerisity of Mpumalanga</option> <option value="40">Mangosuthu Univerisity of Technology</option> <option value="41">Sefako Makgatho Health Sciences University</option> <option value="42">Sol Plaatje University</option>
+
+            </select> </div> </div> 
+<div class="input_div" id="div_id_Faculty" class="control-group"> <label for="id_Faculty" class="control-label ">
+                Faculty
+            </label> <div class="controls"> <select name="Faculty" class="select" id="id_Faculty"> <option value="" selected="">---------</option>
+
+            </select> </div> </div> 
+<div class="input_div" id="div_id_Department" class="control-group"> <label for="id_Department" class="control-label ">
+                Department
+            </label> <div class="controls"> <select name="Department" class="select" id="id_Department"> <option value="" selected="">---------</option>
+
+                </select> </div> </div>     
+<div class="input_div" id="div_id_Unit" class="control-group"> <label for="id_Unit" class="control-label ">
+                Unit
+            </label> <div class="controls"> <select name="Unit" class="select" id="id_Unit"> <option value="" selected="">---------</option>
+
+            </select> </div> </div>
+ <div class="input_div" id="div_id_Address" class="control-group"> <label for="id_Address" class="control-label ">
+                Physical Address
+            </label> <div class="controls"> <input type="text" name="Address" maxlength="255" class="textinput textInput" id="id_Address"> </div> </div> 
+<div class="input_div" id="div_id_email" class="control-group"> <label for="id_email" class="control-label requiredField">
+                Email Address </label> <div class="controls"> <input type="email" name="email" maxlength="254" class="emailinput" required="" id="id_email"> </div> </div> 
+<div class="input_div" id="div_id_phone" class="control-group"> <label for="id_phone" class="control-label ">
+                TelePhone Number
+            </label> <div class="controls"> <input type="number" name="phone" class="numberinput" id="id_phone"> </div> </div>
+ <div class="input_div" id="div_id_phone2" class="control-group"> <label for="id_phone2" class="control-label ">
+                Mobile Phone Number
+            </label> <div class="controls"> <input type="number" name="phone2" class="numberinput" id="id_phone2"> </div> </div>
+<div class="input_div"> 
+        <button class="site-btn" type="submit">Submit</button>
+    </div>
+    </form>
+    <br>
+</div> -->
+{% endblock content %}

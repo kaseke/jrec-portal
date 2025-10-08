@@ -1,0 +1,89 @@
+{% extends "bibe.html" %}
+{% load static %}
+
+{% block content %}
+
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-3">
+        <input type="text" name="name" class="form-control" placeholder="Search by Investigator Name" value="{{ request.GET.name }}">
+    </div>
+    <div class="col-md-3">
+        <input type="text" name="surname" class="form-control" placeholder="Search by Investigator Surname" value="{{ request.GET.surname }}">
+    </div>
+    <div class="col-md-3">
+        <input type="text" name="title" class="form-control" placeholder="Search by Project Title" value="{{ request.GET.title }}">
+    </div>
+    <div class="col-md-2">
+        <input type="text" name="year" class="form-control" placeholder="Search by Year" value="{{ request.GET.year }}">
+    </div>
+    <div class="col-md-3">
+        <input type="text" name="supervisor" class="form-control" placeholder="Search by Supervisor" value="{{ request.GET.supervisor }}">
+    </div>
+    <div class="col-md-1">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+
+
+<div class="container-fluid mt-5">
+
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-10">
+        <h2 class="text-primary fw-bold">Projects & Investigators</h2>
+        <a href="{% url 'two_step_form' %}" class="btn btn-success btn-lg">
+            ➕ Add New Project
+        </a>
+    </div>
+
+    {% if projects %}
+        <div class="table-responsive shadow-sm rounded">
+            <table class="table table-striped table-hover table-bordered align-middle w-100">
+                <thead class="table-primary text-center">
+                    <tr>
+                        <th style="width: 3%;">#</th>
+                        <th style="width: 20%;">Project Title</th>
+                        <th style="width: 15%;">Investigator</th>
+                        <th style="width: 10%;">Program</th>
+                        <th style="width: 8%;">Level</th>
+                        <th style="width: 5%;">Year</th>
+                        <th style="width: 15%;">Supervisor</th>
+                        <th style="width: 9%;">Start Date</th>
+                        <th style="width: 9%;">End Date</th>
+                        <th style="width: 6%;">Documentation</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for project in projects %}
+                        <tr>
+                            <td class="text-center">{{ forloop.counter }}</td>
+                            <td class="text-truncate" title="{{ project.title }}">{{ project.title }}</td>
+                            <td class="text-truncate" title="{{ project.demographics.first_name }} {{ project.demographics.last_name }}">
+                                {{ project.demographics.first_name }} {{ project.demographics.last_name }}
+                            </td>
+                            <td class="text-center">{{ project.program }}</td>
+                            <td class="text-center">{{ project.level }}</td>
+                            <td class="text-center">{{ project.year }}</td>
+                            <td class="text-truncate" title="{{ project.supervisor }}">{{ project.supervisor }}</td>
+                            <td class="text-center">{{ project.start_date }}</td>
+                            <td class="text-center">{{ project.expected_end_date }}</td>
+                            <td class="text-center">
+                                {% if project.project_documentation %}
+                                    <a href="{{ project.project_documentation.url }}" target="_blank" class="btn btn-sm btn-outline-info">View</a>
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+                           
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center shadow-sm">
+            No projects available. Click "Add New Project" to get started.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

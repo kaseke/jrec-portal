@@ -1,0 +1,91 @@
+{% extends 'index.html' %}
+{% load crispy_forms_filters %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-start flex-column py-5">
+    <div class="card shadow-lg border-0 w-75 position-relative" 
+         style="border-radius: 1rem; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);">
+
+        <!-- Part 1 badge on top-right -->
+        <span class="badge bg-primary position-absolute" 
+              style="top: 15px; right: 15px; font-size: 0.9rem; padding: 0.5rem 0.8rem;">
+            Part 1
+        </span>
+
+        <div class="card-header bg-transparent border-0 text-center">
+            <h3 class="card-title font-weight-bold text-primary">Investigators</h3>
+            <p class="text-muted mb-0">Please fill out the information below</p>
+        </div>
+        <div class="card-body">
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ form | crispy }}
+
+                <div class="text-center mt-4">
+                    <button type="submit" class="btn btn-success btn-lg px-5" style="border-radius: 0.5rem; font-weight: 600;">
+                        Next
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- JavaScript to dynamically update Institution field -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function(){
+    $('#id_country').change(function(){
+        var countryId = $(this).val();
+        if(countryId){
+            $.ajax({
+                url: "{% url 'ajax_load_institutions' %}", // create this endpoint
+                data: {
+                    'country': countryId
+                },
+                success: function(data){
+                    var options = '<option value="">Select Institution</option>';
+                    data.institutions.forEach(function(inst){
+                        options += `<option value="${inst.id}">${inst.name}</option>`;
+                    });
+                    $('#id_Institution').html(options);
+                }
+            });
+        } else {
+            $('#id_Institution').html('<option value="">Select Institution</option>');
+        }
+    });
+});
+</script>
+
+<style>
+.card-body .form-group {
+    margin-bottom: 1.5rem;
+}
+.card-body .form-control, 
+.card-body .custom-select {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    transition: all 0.3s ease;
+}
+.card-body .form-control:focus, 
+.card-body .custom-select:focus {
+    border-color: #0097e6;
+    box-shadow: 0 0 6px rgba(0,151,230,0.3);
+}
+.btn-success:hover {
+    background: #00aaff;
+    border-color: #00aaff;
+    transition: all 0.3s ease;
+}
+.card-title {
+    font-size: 1.5rem;
+}
+</style>
+
+{% endblock %}

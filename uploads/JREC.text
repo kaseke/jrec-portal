@@ -1,0 +1,44 @@
+JREC Development Server
+
+JREC comes with everything you need to quickly get started with developments. Note that developments and deployment has only been tested on Ubuntu, you will likely need to modify the directions below if using Windows.
+
+project was build using a python web framework django.
+
+Prerequisites
+
+You will need the following to get started:
+
+    • https://www.python.org/ftp/python/3.9.6/Python-3.9.6.tar.xz
+    • PostgreSQL 
+    
+Clone the project
+ sudo git clone giturl    
+
+Setup application
+
+# create virtual environment and activate
+$ virtualenv env
+$ source env/bin/activate
+
+# install framework
+$ pip install django
+
+#install project dependencies
+$ pip install requirements.txt
+
+Create superuser
+    • Login details
+      python3 manage.py createsuperuser
+      username: enter ‘....’
+      password: enter ‘....’
+    • 
+
+run migrations
+$ python3 manage.py makemigrations
+$ python3 manage.py migrate
+
+# How to start the development server
+$ python3 manage.py runserver 
+
+
+

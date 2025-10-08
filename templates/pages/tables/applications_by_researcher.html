@@ -1,0 +1,81 @@
+{% extends 'pages/tables/base_table.html' %}
+
+{% block table %}
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0">Applications</h5>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped mb-0 align-middle">
+                <thead style="background-color: #e9f2fb; color: #0d6efd;">
+                    <tr>
+                        <th>Reference Number</th>
+                        <th>Research Title</th>
+                        <th>Date Applied</th>
+                        <th>Status</th>
+                        <th>Comments</th>
+                        <th style="width: 80px;">View</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in applications %}
+                    <tr>
+                        <td>{{ item.get_reference_number }}</td>
+                        <td>{{ item.get_title }}</td>
+                        <td>{{ item.daterecieved|date:"M d, Y H:i" }}</td>
+                        <td>
+                            <span class="badge 
+                                {% if item.appstatus == 'Pending' %}badge-warning
+                                {% elif item.appstatus == 'Feedback' %}badge-info
+                                {% elif item.appstatus == 'In Review' %}badge-primary
+                                {% elif item.appstatus == 'Approved' %}badge-success
+                                {% elif item.appstatus == 'Rejected' %}badge-danger
+                                {% else %}badge-secondary{% endif %}">
+                                {{ item.appstatus }}
+                            </span>
+                        </td>
+                        <td>{{ item.comments|default:"-" }}</td>
+                        <td>
+                            <a href="{% url 'proposal' item.pk %}" class="btn btn-sm btn-outline-primary">View</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">No applications found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="myModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <p>Some text in the Modal..</p>
+  </div>
+</div>
+
+<script>
+var modal = document.getElementById("myModal");
+var btn = document.getElementById("myBtn");
+var span = document.getElementsByClassName("close")[0];
+
+btn?.addEventListener('click', function() {
+  modal.style.display = "block";
+});
+
+span?.addEventListener('click', function() {
+  modal.style.display = "none";
+});
+
+window.addEventListener('click', function(event) {
+  if (event.target == modal) {
+    modal.style.display = "none";
+  }
+});
+</script>
+{% endblock %}

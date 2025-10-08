@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form1.html</title>
+    <link rel="stylesheet" href="css/form.css">
+    <link rel="stylesheet" href="css/main.js">
+
+</head>
+<body>
+    <header>
+        <h3>myLogo</h3>
+        <ul>
+            <li>
+                <a href="#">link 1</a>
+            </li>
+            <li>
+                <a href="#">link 2</a>
+            </li>
+            <li>
+                <a href="#">link 4</a>
+            </li>
+            <li>
+                <a href="#">link 5</a>
+            </li>
+        </ul>
+    </header>
+
+
+    <h1>Joint Research Ethics Committee for the University
+        of Zimbabwe Faculty of Medicine and Health
+        Science and the Parirenyatwa Group of Hospitals
+        </h1>
+
+    <form action="">
+        <span class="span">Details Of The proposed research</span>
+        <div class="input_div">
+            <label>Title of proposed research.</label>
+            <input type="text">
+        </div>
+        <div class="input_div">
+            <label>Proposed starting date</label>
+            <input type="date">
+        </div>
+        <div class="input_div">
+            <label>Proposed ending date</label>
+            <input type="date">
+        </div>
+        <div class="input_div">
+            <label>Performance site</label>
+            <input type="text">
+        </div>
+        <div class="input_div">
+            <label>Total number of study personnel</label>
+            <input type="number">
+        </div>
+        <div class="input_div">
+            <label>Proposed Sample Size            </label>
+            <input type="text">
+        </div>
+        <div class="input_div">
+            <label>Budget (state currency)</label>
+            <input type="text">
+        </div>
+        <div class="input_div">
+            <label>Name and address of Funding agency</label>
+            <input type="text">
+        </div>
+        <div>
+            <label >Status of funding </label>
+            <select name="funding" id="">
+                <option value="option1">Submitted for funding</option>
+                <option value="option2">Pending</option>
+                <option value="option3">Funded</option>
+            </select>
+        </div>
+        <div class="ifYes-form">
+           <label for="">Is This Research expected to lead to the award of a higher degree</label>
+           <span>YES <input type="radio"  id="yes" name="ifYes"></span>  
+           <span>NO <input type="radio"  id="no" name="ifYes"></span>  
+        </div>
+        <div class="drop-down">
+            <div class="input_div">
+                <label>University where degree is registered</label>
+                <input type="text">
+            </div>
+            <div class="input_div">
+                <label>Supervisor's first name</label>
+                <input type="text">
+            </div>
+            <div class="input_div">
+                <label>Supervisor's surname</label>
+                <input type="text">
+            </div>
+            <div class="input_div">
+                <label>Title</label>
+                <input type="text">
+            </div>
+            <div class="input_div">
+                <label>Qualifications</label>
+                <input type="text">
+            </div>
+            <div class="input_div">
+                <label>Institution</label>
+                <input type="text">
+            </div>
+            <div class="input_div">
+                <label>Department</label>
+                <input type="text">
+            </div>
+
+            <h2>Contact Person</h2>
+            <div class="input_div">
+                <label>First Name</label>
+                <input type="text">
+            </div>
+            <div class="input_div">
+                <label>Last Name</label>
+                <input type="text">
+            </div>
+            <div class="input_div">
+                <label>Contact number</label>
+                <input type="number">
+            </div>
+            <div class="input_div">
+                <label>Email</label>
+                <input type="email">
+            </div>
+
+        </div>
+        
+
+        
+        
+        <a href="form2.html" type="button">NEXT</a>
+    </form>
+
+
+
+<script>
+
+let yes = document.querySelector("#yes")
+let no = document.querySelector("#no")
+let dropDown = document.querySelector(".drop-down")
+
+yes.addEventListener("click",()=>{
+    dropDown.classList.add("open");
+})
+
+no.addEventListener("click",()=>{
+    dropDown.classList.remove("open");
+})
+    </script>
+</body>
+</html>

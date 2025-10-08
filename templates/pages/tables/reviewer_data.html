@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+{% load static %}
+{% load crispy_forms_tags %}
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JREC | UZ</title>
+
+<!-- Google Font -->
+<link rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+<!-- Font Awesome -->
+<link rel="stylesheet" href="{% static 'plugins/fontawesome-free/css/all.min.css' %}">
+<!-- AdminLTE CSS -->
+<link rel="stylesheet" href="{% static 'dist/css/adminlte.min.css' %}">
+<!-- Bootstrap 4 -->
+<link rel="stylesheet" href="{% static 'plugins/bootstrap/css/bootstrap.min.css' %}">
+<style>
+    body { font-size: 0.9rem; }
+    .card-header h3 { font-weight: bold; }
+    table td, table th { vertical-align: middle !important; }
+    .btn a { color: white; text-decoration: none; }
+    .document-link { color: #007bff; text-decoration: none; }
+    .document-link:hover { text-decoration: underline; }
+</style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+<div class="wrapper">
+
+    <!-- Navbar -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#"><i class="fas fa-bars"></i></a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'home' %}" class="nav-link">Home</a>
+            </li>
+        </ul>
+        <ul class="navbar-nav ml-auto">
+            {{ user }}
+            <li class="nav-item dropdown ml-3">
+                <a class="nav-link" data-toggle="dropdown" href="#">Account</a>
+                <div class="dropdown-menu dropdown-menu-right">
+                    <a href="{% url 'account_logout' %}" class="dropdown-item"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+        <a href="#" class="brand-link">
+            <img src="{% static 'dist/img/jrec.jpg' %}" class="brand-image img-circle elevation-3" style="opacity: .8">
+            <span class="brand-text font-weight-light">JREC</span>
+        </a>
+        <div class="sidebar">
+            <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+                <div class="info"><label>{{ user }}</label></div>
+            </div>
+            <nav class="mt-2">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
+                    <li class="nav-item">
+                        <a href="{% url 'reviewerform' proposal.id %}" class="nav-link active">
+                            <i class="nav-icon fas fa-comments"></i>
+                            <p>Feedback</p>
+                        </a>
+                    </li>
+                   
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Content Wrapper -->
+    <div class="content-wrapper">
+        <section class="content-header">
+            <div class="container-fluid">
+                <h1 class="m-0 mb-4">Administration Dashboard</h1>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="container-fluid">
+
+                <!-- Investigator Info -->
+                <div class="card card-primary mb-4">
+                    <div class="card-header"><h3><i class="fas fa-user"></i> Investigator Details</h3></div>
+                    <div class="card-body table-responsive">
+                        <table class="table table-bordered table-striped table-hover">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Name:</strong> {{ proposal.InvestigatorName }}</td>
+                                    <td><strong>Surname:</strong> {{ proposal.InvestigatorSurname }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Title:</strong> {{ proposal.Title }}</td>
+                                    <td><strong>Country:</strong> {{ proposal.country }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Institution:</strong> {{ proposal.Institution }}</td>
+                                    <td><strong>Faculty:</strong> {{ proposal.Faculty }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Department:</strong> {{ proposal.Department }}</td>
+                                    <td><strong>Unit:</strong> {{ proposal.Unit }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Email:</strong> {{ proposal.email }}</td>
+                                    <td><strong>Phone:</strong> {{ proposal.phone }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Alternate Phone:</strong> {{ proposal.phone2 }}</td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Proposed Research -->
+                <div class="card card-success mb-4">
+                    <div class="card-header"><h3><i class="fas fa-flask"></i> Proposed Research</h3></div>
+                    <div class="card-body table-responsive">
+                        <table class="table table-bordered table-striped table-hover">
+                            <tbody>
+                                <tr>
+                                    <td><strong>Title:</strong> {{ dopr.Title }}</td>
+                                    <td><strong>Start Date:</strong> {{ dopr.date }}</td>
+                                    <td><strong>End Date:</strong> {{ dopr.Edate }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Sites:</strong> {{ dopr.site }}</td>
+                                    <td><strong>Personnel:</strong> {{ dopr.personel }}</td>
+                                    <td><strong>Sample Size:</strong> {{ dopr.sample }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Budget:</strong> {{ dopr.Budget }}</td>
+                                    <td><strong>Funding Agency:</strong> {{ dopr.FA }}</td>
+                                    <td><strong>Agency Address:</strong> {{ dopr.AFA }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Funding Status:</strong> {{ dopr.funding }}</td>
+                                    <td><strong>Higher Degree?</strong> {{ dopr.RQ }}</td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Principal Investigator:</strong> {{ dopr.Investigator }}</td>
+                                    <td><strong>Surname:</strong> {{ dopr.SInvestigator }}</td>
+                                    <td><strong>Title:</strong> {{ dopr.ITitle }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Qualifications:</strong> {{ dopr.Qualifications }}</td>
+                                    <td><strong>Institution:</strong> {{ dopr.Institution }}</td>
+                                    <td><strong>Department:</strong> {{ dopr.Department }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Date Received:</strong> {{ dopr.daterecieved }}</td>
+                                    <td><strong>Proof of Payment:</strong> {% if executive.pof %}<a href="{{ executive.pof.url }}" class="document-link" target="_blank">View</a>{% endif %}</td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Population / Study Type -->
+                <div class="card card-warning mb-4">
+                    <div class="card-header"><h3><i class="fas fa-users"></i> Population & Study Type</h3></div>
+                    <div class="card-body table-responsive">
+                        <table class="table table-bordered table-striped table-hover">
+                            <tbody>
+                                <tr>
+                                    <td>Males: {{ part3.male }}</td>
+                                    <td>Females: {{ part3.female }}</td>
+                                    <td>Adolescents: {{ part3.adolescene }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Children: {{ part3.children }}</td>
+                                    <td>Pregnant: {{ part3.pregnantwoman }}</td>
+                                    <td>Foetuses: {{ part3.foetuses }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Elderly: {{ part3.elderly }}</td>
+                                    <td>Prisoners: {{ part3.prisoners }}</td>
+                                    <td>Cognitively Impaired: {{ part3.cognitive }}</td>
+                                </tr>
+                                <tr>
+                                    <td>Hospital Inpatients: {{ part3.hospitalImpatients }}</td>
+                                    <td>&nbsp;</td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Consent Process -->
+                <div class="card card-info mb-4">
+                    <div class="card-header"><h3><i class="fas fa-file-signature"></i> Consent Process</h3></div>
+                    <div class="card-body table-responsive">
+                        <table class="table table-bordered table-striped table-hover">
+                            <tbody>
+                                <tr>
+                                    <td>Written: {{ part5.written }}</td>
+                                    <td>Oral: {{ part5.Oral }}</td>
+                                    <td>Languages: {{ part5.Languages }}</td>
+                                </tr>
+                                <tr>
+                                    <td>None: {{ part5.Onone }}</td>
+                                    <td>&nbsp;</td>
+                                    <td>&nbsp;</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Research Risks -->
+                <div class="card card-danger mb-4">
+                    <div class="card-header"><h3><i class="fas fa-exclamation-triangle"></i> Research Risks & Considerations</h3></div>
+                    <div class="card-body table-responsive">
+                        <table class="table table-bordered table-striped table-hover">
+                            <tbody>
+                                <tr><td>Human Exposure to Radiation:</td><td>{{ part6.HETIR }}</td></tr>
+                                <tr><td>Fetal Tissue/Abortus:</td><td>{{ part6.FTOA }}</td></tr>
+                                <tr><td>Investigational New Drug:</td><td>{{ part6.IND }}</td></tr>
+                                <tr><td>Investigational New Device:</td><td>{{ part6.IND2 }}</td></tr>
+                                <tr><td>Existing Public Data:</td><td>{{ part6.EDAVPA }}</td></tr>
+                                <tr><td>Existing Non-public Data:</td><td>{{ part6.EDNAVPA }}</td></tr>
+                                <tr><td>Observation of Public Behaviour:</td><td>{{ part6.OOPB }}</td></tr>
+                                <tr><td>Identifiable Information:</td><td>{{ part6.ITIGTBR }}</td></tr>
+                                <tr><td>Sensitive Behaviour:</td><td>{{ part6.sensitiveAspects }}</td></tr>
+                                <tr><td>Risk of Criminal/Civil Liability:</td><td>{{ part6.CriminalProsecution }}</td></tr>
+                                <tr><td>Risk to Reputation/Employability:</td><td>{{ part6.EReputaion }}</td></tr>
+                                <tr><td>Overall Consideration:</td><td>{{ part6.DER }}</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Executive Summary / Documents -->
+                <div class="card card-dark mb-4">
+                    <div class="card-header"><h3><i class="fas fa-file-alt"></i> Executive Summary & Documents</h3></div>
+                    <div class="card-body table-responsive">
+                        <table class="table table-bordered table-striped table-hover">
+                            <tbody>
+                                <tr><td>Research Summary:</td><td>{% if executive.document %}<a href="{{ executive.document.url }}" target="_blank" class="document-link">View</a>{% else %}N/A{% endif %}</td></tr>
+                                <tr><td>Full Proposal:</td><td>{% if executive.fproposal %}<a href="{{ executive.fproposal.url }}" target="_blank" class="document-link">View</a>{% else %}N/A{% endif %}</td></tr>
+                                <tr><td>Consent Form:</td><td>{% if executive.consent %}<a href="{{ executive.consent.url }}" target="_blank" class="document-link">View</a>{% else %}N/A{% endif %}</td></tr>
+                                <tr><td>Data Tool / Questionnaire:</td><td>{% if executive.question %}<a href="{{ executive.question.url }}" download class="document-link">Download</a>{% else %}N/A{% endif %}</td></tr>
+                                <tr><td>Site Approval:</td><td>{% if executive.sites %}<a href="{{ executive.sites.url }}" target="_blank" class="document-link">View</a>{% else %}N/A{% endif %}</td></tr>
+                                <tr><td>CV:</td><td>{% if executive.cv %}<a href="{{ executive.cv.url }}" target="_blank" class="document-link">View</a>{% else %}N/A{% endif %}</td></tr>
+                                <tr><td>Proof of Payment:</td><td>{% if executive.pof %}<a href="{{ executive.pof.url }}" target="_blank" class="document-link">View</a>{% else %}N/A{% endif %}</td></tr>
+                                <tr><td>Other Documents:</td><td>{% if executive.other %}<a href="{{ executive.other.url }}" target="_blank" class="document-link">View</a>{% else %}N/A{% endif %}</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Update Status Button -->
+                <div class="mb-4">
+                    {% for item in status %}
+                        <a href="{% url 'status' item.pk %}" class="btn btn-success mb-2"><i class="fas fa-edit"></i> Update Application Status</a>
+                    {% endfor %}
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <footer class="main-footer">
+        <strong>&copy; 2025 HITRAC</strong> All rights reserved.
+    </footer>
+</div>
+
+<!-- Scripts -->
+<script src="{% static 'plugins/jquery/jquery.min.js' %}"></script>
+<script src="{% static 'plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'dist/js/adminlte.min.js' %}"></script>
+</body>
+</html>

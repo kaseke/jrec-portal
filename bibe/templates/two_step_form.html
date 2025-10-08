@@ -1,0 +1,92 @@
+{% extends "bibe.html" %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 700px;">
+    <div class="card shadow-sm p-4 bg-white rounded">
+        
+        {% if step == 1 %}
+            <h2 class="card-title text-center mb-4 text-primary">Step 1: Investigator Demographics</h2>
+
+            <form method="post">
+                {% csrf_token %}
+                {{ demo_form.non_field_errors }}
+
+                {% for field in demo_form %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        
+                        {# Apply form-control and datepicker class if field is a date #}
+                        {% if field.name in 'date_of_birth' %}
+                            {{ field|add_class:"form-control datepicker" }}
+                        {% else %}
+                            {{ field|add_class:"form-control" }}
+                        {% endif %}
+                        
+                        {% if field.help_text %}
+                            <div class="form-text">{{ field.help_text }}</div>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <input type="hidden" name="step" value="1">
+                <div class="d-flex justify-content-end">
+                    <button type="submit" class="btn btn-primary btn-lg">Next →</button>
+                </div>
+            </form>
+
+        {% elif step == 2 %}
+            <h2 class="card-title text-center mb-4 text-primary">Step 2: Project Details</h2>
+            <p><strong>Investigator:</strong> {{ demographics.first_name }} {{ demographics.last_name }}</p>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                {{ project_form.non_field_errors }}
+
+                {% for field in project_form %}
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+
+                        {% if field.name in 'start_date expected_end_date' %}
+                            {{ field|add_class:"form-control datepicker" }}
+                        {% else %}
+                            {{ field|add_class:"form-control" }}
+                        {% endif %}
+
+                        {% if field.help_text %}
+                            <div class="form-text">{{ field.help_text }}</div>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <div class="text-danger small">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'demographics_list' %}" class="btn btn-secondary btn-lg">Cancel</a>
+                    <button type="submit" class="btn btn-success btn-lg">Save Project</button>
+                </div>
+            </form>
+        {% endif %}
+
+    </div>
+</div>
+
+{# Include Flatpickr JS and initialize #}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    flatpickr(".datepicker", {
+        dateFormat: "Y-m-d",
+        allowInput: true
+    });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,248 @@
+body{
+    margin: 0;
+    background: #f6f6f6;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* header */
+header{
+    display: flex;
+    padding:0 30px;
+    background:black;;
+    color:white;
+    justify-content: space-between;
+    align-items: center;
+}
+header ul{
+    display: flex;
+    justify-content: space-around;
+    list-style: none;
+}
+header ul li a{
+    display: block;
+    padding:20px;
+    text-decoration: none;
+    color: white;
+    text-transform: uppercase;
+}
+
+/* form */
+form{
+    width:90%;
+    margin:5% auto;
+    padding:30px;
+    background: white;
+    display:flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-radius:10px;
+    box-shadow: 0px 2px 11px rgba(0, 0, 0, 0.178);
+}
+h1{
+    text-align:center;
+}
+form .span{
+    font-size:30px;
+    text-align:center;
+    width:100%;
+    display: block;
+    font-weight:700;
+    text-transform:uppercase;
+    padding-bottom:3px;
+    margin-bottom:30px;
+}
+.form-3-header{
+    font-size:20px;
+}
+
+
+form .input_div{
+    width:48%;
+    padding-bottom:10px;
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom:20px;
+}
+form .input_div label{
+    width:100%;
+    text-transform:uppercase;
+    font-size:12px;
+    font-weight:bold;
+    margin-bottom:5px;
+}
+form .input_div input{
+    width:100%;
+    height:50px;
+    border-radius:3px;
+    font-size:18px;
+    border:1px solid grey;
+}
+
+form .col-3{
+    width:30%;
+}
+form .col-3 input{
+    margin-bottom:10px;
+}
+.ifYes-form{
+    width:100%;
+    margin:20px 0;
+}
+.ifYes-form span{
+    font-size:18px;
+    font-weight:700;
+    text-transform:uppercase;
+}
+.drop-down{
+    width:100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-height:0;
+    overflow-y: hidden;
+    transition:0.7s;
+}
+.drop-down h2{
+    width: 100%;
+}
+form .open{
+    max-height:4000px;
+}
+form a{
+    display: block;
+    margin-left:auto;
+    width: 15%;
+    text-decoration: none;
+    background:black;
+    color: white;
+    font-size:15px;
+    padding:20px;
+    margin-top:20px;
+    border-radius:3px;
+    letter-spacing: 1.3px;
+    text-align:center;
+}
+
+/* form2 styles */
+.top-left{
+    width:49%;
+    border-right:1px solid rgba(0, 0, 0, 0.171);
+}
+.top-right{
+    width:49%;
+    padding:10px;
+}
+form .top-inner{
+    display: flex;
+
+    width:100%;
+    padding:0 50px;
+    margin-bottom:5px;
+
+}
+form i{
+    margin-bottom: 20px;
+    display: block;
+    width: 100%;
+}
+form .top-inner label{
+    width:60%;
+}
+form .top-inner input{
+    border:none;
+}
+form .top-inner input::placeholder{
+    font-style: italic;
+}
+form .top-inner input:focus{
+    outline: none;
+}
+form .bottom{
+    border-top:1px solid rgba(0, 0, 0, 0.171);
+    width:100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+form .bottom-inner{
+    width:10%;
+    margin-right:40px;
+}
+
+/* form3 styles */
+.table{
+    width:100%;
+}
+.t_head,.t_body{
+    border:1px solid #0000002c;
+    display: flex;
+    align-items: center;
+}
+.t_head p{
+    width:150px;
+    min-width:100px;
+    text-align: center;
+    font-weight: 700;
+}
+.t_body input{
+    width:150px;
+    min-width:100px;
+    text-align: center;
+    
+}
+.t_body{
+    border-top:none;
+}
+.t_head h4{
+    flex:1;
+    padding-left:20px;
+}
+.t_body label{
+    flex:1;
+    padding:20px 0 20px 20px;
+    display: block;
+}
+
+@media(max-width:768px){
+    header ul li a{
+        padding:10px;
+        font-size: x-small;
+    }
+    form{
+        padding:10px;
+    }
+    form .input_div{
+        width:100%;
+    }
+    .top-left{
+        width:100%;
+        border:none;
+    }
+    .top-right{
+        width:100%;
+        padding:0;
+    }
+    form .top-inner{
+        padding:0;
+        margin-bottom: 10px;
+    }
+    form .top-inner label{
+        width: 100%;
+        margin-bottom:5px;
+    }
+    form .top-inner input{
+        width:70px;
+    }
+    form .bottom-inner{
+        width:50%;
+        margin:0 0 20px 0;
+    }
+    .t_head p,.t_body input{
+        width:30px;
+        min-width: 70px;
+
+    }
+}

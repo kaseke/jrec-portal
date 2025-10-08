@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>JREC | Dashboard 3</title>
+
+    <!-- Google Font -->
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="{% static 'plugins/fontawesome-free/css/all.min.css' %}">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="{% static 'dist/css/adminlte.min.css' %}">
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin: 0;
+            background-color: #f4f6f9;
+            font-family: "Source Sans Pro", sans-serif;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        h1 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+
+        .btn-group a {
+            margin: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            border-radius: 0.5rem;
+        }
+
+        footer {
+            background: #fff;
+            padding: 1rem 0;
+            border-top: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body class="hold-transition">
+
+    <!-- Main content -->
+    <div class="main-content">
+        <h1>JOINT RESEARCH ETHICS COMMITTEE</h1>
+        <h3>Web Portal</h3>
+
+        <div class="btn-group">
+            <a href="{% url 'researcher-portal' %}" class="btn btn-primary font-monospace">
+                RESEARCHER
+            </a>
+            <a href="{% url 'admin-portal' %}" class="btn btn-success font-monospace">
+                JREC ADMINISTRATOR
+            </a>
+            <a href="{% url 'reviewer-portal' %}" class="btn btn-info font-monospace">
+                JREC REVIEWER
+            </a>
+             <a href="{% url 'project_list' %}" class="btn btn-warning font-monospace">
+            📊 BIBE
+        </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer text-center">
+        <strong>
+            Copyright &copy; <span id="year"></span>
+            <a href="#">HITRAC</a>.
+        </strong>
+        All rights reserved.
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- Scripts -->
+    <script src="{% static 'plugins/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'plugins/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'dist/js/adminlte.js' %}"></script>
+    <script src="{% static 'plugins/chart.js/Chart.min.js' %}"></script>
+    <script src="{% static 'dist/js/demo.js' %}"></script>
+    <script src="{% static 'dist/js/pages/dashboard3.js' %}"></script>
+</body>
+</html>

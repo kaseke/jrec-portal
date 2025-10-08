@@ -1,0 +1,214 @@
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  font-weight: 400;
+}
+nav.navbar{
+  position: fixed;transition: 700ms;
+  display: flex;
+  justify-content: space-between;
+  width:100%;
+  top:0;
+  z-index:99;
+}
+.navbar-expand-lg .navbar-collapse{
+  justify-content: flex-end;
+  align-items: flex-end;
+}
+.navbar-expand-lg .navbar-nav .nav-link{
+  padding:5px 20px;
+}
+.footer{
+  padding: 5%;
+  font-size:20px;
+  text-align: center;
+}
+
+.heading{
+  text-align: center;
+  margin-bottom: 4%;
+}
+.bgColor{
+  animation: drop 1200ms ;
+}
+@keyframes drop{
+  0%{transform: translateY(-100%);}
+  100%{transform:translateY(0);}
+}
+.search{
+  margin-bottom: 10%;
+  background-color: #ffffff;
+  margin-top:-8%;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  height: 100vh;
+  justify-content: flex-end;
+  flex-direction: column;
+}
+.search_container{
+  padding-top: 13%;
+  padding-bottom: 10%;
+}
+.list{
+  margin-top: 5%;
+}
+
+._rw{
+  margin-top: 1px;
+}
+.card-img-top{
+ width: 260px;
+ align-self: center;
+ height: 200px;
+ object-fit: cover;
+ background-size: cover;
+}
+input, select{
+  height: 50px !important;
+}
+.categories{
+   margin-top: 40px;
+}
+.title{
+  font-size: 25px;
+}
+
+.list-item{
+  font-size: 16px;
+}
+.card-text{
+  color: #4c5962;
+  font-size: 0.9em;
+}
+.card-title{
+  font-size: 1em;
+  color: #4c5962;
+}
+
+.card-header{
+  background-color: #74a822;
+  color: #ffffff;
+}
+a{
+  color: black;
+}
+
+.icon{
+  color: white;
+  font-size:18px
+}
+.slider-area{
+  height: 300px;
+}
+.slider {
+  width: 100%;
+  margin: 100px auto;
+  position: absolute;
+  top:0;
+  left:0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.slick-slide {
+margin: 0px 20px;
+
+}
+
+.slick-slide img {
+width: 100%;
+}
+
+.slick-prev:before,
+.slick-next:before {
+color: black;
+}
+
+
+.slick-slide {
+transition: all ease-in-out .3s;
+opacity: 0;
+
+}
+.mytag{
+  position: relative;
+  z-index: 3;
+}
+
+.slick-active {
+opacity: 0;
+display:block;
+opacity: 0.8;
+
+}
+
+.slick-current {
+opacity: 0.8;
+
+}
+.myloginform{
+  width:50%;
+  margin: auto;
+  border-radius:5px;
+  padding:5%;
+  box-shadow: 0px 2px 41px rgba(65, 65, 65, 0.247);
+  position: relative;
+}
+.mysignup{
+  width:80%;
+  margin: auto;
+  border-radius:5px;
+  padding:5%;
+  box-shadow: 0px 2px 41px rgba(65, 65, 65, 0.247);
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.mysignup input{
+  width: 100%;
+}
+.myloginform p,
+.mysignup p{
+  height: 75px;
+  width:75px;
+  border-radius: 50%;
+  border: 2px solid #74a822;
+  display: flex;
+  justify-content: center;
+  background: white;
+  align-items: center;
+  position: absolute;
+  left: 50%;
+  transform:translate(-50%,-125%);
+}
+.myloginform p i,
+.mysignup p i{
+  color: #F38630;
+  font-size:30px;
+
+}
+.myloginform input{
+  background: #f8f9fa;
+}
+#div_id_remember input{
+  height:auto !important;
+}
+.site-btn{
+    border: 1px solid rgba(90, 90, 90, 0.24);
+    height: 45px;
+    width:100% !important;
+    background: linear-gradient(to right, #f8f9fa, #74a822);
+    transition:700ms;
+    background-size:300%;
+    font-size: 18px;
+    color:rgba(0, 0, 0, 0.712);
+    border-radius: 5px;
+}
+.site-btn:hover{
+  background-position: right;
+}
+.site-btn.sign{
+    width:50%;
+    margin:0 auto !important;
+}
